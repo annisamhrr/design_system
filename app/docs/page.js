@@ -13,14 +13,6 @@ import SidebarShowcase from '../../components/SidebarShowcase';
 import { Suspense } from 'react';
 import DocsClient from './DocsClient';
 
-export default function Page() {
-  return (
-    <Suspense fallback={<div>Loading...</div>}>
-      <DocsClient />
-    </Suspense>
-  );
-}
-
 /* ================= STYLED ================= */
 
 const Intro = styled.div`
@@ -97,6 +89,10 @@ export default function DocsPage() {
 
   return (
     <>
+    <Suspense fallback={<div>Loading...</div>}>
+      <DocsClient />
+    </Suspense>
+    
     <ThemeBar>
         {['light', 'dark', 'colorful'].map((t) => (
             <ThemeButton
