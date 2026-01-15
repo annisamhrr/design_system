@@ -10,6 +10,16 @@ import CardShowcase from '../../components/CardShowcase';
 import HeaderShowcase from '../../components/HeaderShowcase';
 import FooterShowcase from '../../components/FooterShowcase';
 import SidebarShowcase from '../../components/SidebarShowcase';
+import { Suspense } from 'react';
+import DocsClient from './DocsClient';
+
+export default function Page() {
+  return (
+    <Suspense fallback={<div>Loading...</div>}>
+      <DocsClient />
+    </Suspense>
+  );
+}
 
 /* ================= STYLED ================= */
 
