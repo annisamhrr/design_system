@@ -89,10 +89,10 @@ export default function DocsPage() {
 
   return (
     <>
-    <Suspense fallback={<div>Loading...</div>}>
+    <Suspense fallback={<div>Loading docs...</div>}>
       <DocsClient />
     </Suspense>
-    
+
     <ThemeBar>
         {['light', 'dark', 'colorful'].map((t) => (
             <ThemeButton
