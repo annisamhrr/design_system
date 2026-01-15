@@ -3,6 +3,17 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import styled from 'styled-components';
+import { Suspense } from 'react';
+import DocsClient from './DocsClient';
+
+export default function Page() {
+  return (
+    <Suspense fallback={<div>Loading...</div>}>
+      <DocsClient />
+    </Suspense>
+  );
+}
+
 
 const SidebarContainer = styled.div`
   width: 280px;
