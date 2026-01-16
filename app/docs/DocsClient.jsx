@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { useSearchParams } from 'next/navigation';
 import styled from 'styled-components';
 import { useTheme } from '../../components/ThemeProvider';
 
@@ -49,40 +49,29 @@ const ThemeButton = styled.button`
   color: ${({ $active }) => ($active ? '#fff' : '#333')};
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.2s ease;
 
   &:hover {
     border-color: #800000;
   }
 `;
 
-/* ================= CLIENT PAGE ================= */
+/* ================= PAGE CONTENT ================= */
 
 export default function DocsClient() {
-  const router = useRouter();
   const searchParams = useSearchParams();
-
   const section = searchParams.get('section');
   const themeFromUrl = searchParams.get('theme');
 
   const { theme, setTheme } = useTheme();
 
-  /* ===== APPLY THEME FROM URL ===== */
   useEffect(() => {
-    if (themeFromUrl) {
-      setTheme(themeFromUrl);
-    }
+    if (themeFromUrl) setTheme(themeFromUrl);
   }, [themeFromUrl, setTheme]);
 
-  /* ===== SCROLL TO SECTION ===== */
   useEffect(() => {
     if (section) {
-      const element = document.getElementById(section);
-      if (element) {
-        setTimeout(() => {
-          element.scrollIntoView({ behavior: 'smooth' });
-        }, 100);
-      }
+      const el = document.getElementById(section);
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
     }
   }, [section]);
 
@@ -101,37 +90,32 @@ export default function DocsClient() {
       </ThemeBar>
 
       <Intro>
-        <h1 style={{ fontSize: '2.5rem', fontWeight: 'bold', marginBottom: '1rem' }}>
-          Design System Documentation
-        </h1>
-        <p style={{ fontSize: '1.1rem', lineHeight: '1.6' }}>
-          Welcome to our comprehensive design system. Browse through reusable components,
-          explore variations, and copy ready-to-use code snippets.
-        </p>
+        <h1>Design System Documentation</h1>
+        <p>Reusable UI components showcase</p>
       </Intro>
 
       <Section id="button">
-        <SectionTitle>Button Component</SectionTitle>
+        <SectionTitle>Button</SectionTitle>
         <ButtonShowcase />
       </Section>
 
       <Section id="card">
-        <SectionTitle>Card Component</SectionTitle>
+        <SectionTitle>Card</SectionTitle>
         <CardShowcase />
       </Section>
 
       <Section id="header">
-        <SectionTitle>Header Component</SectionTitle>
+        <SectionTitle>Header</SectionTitle>
         <HeaderShowcase />
       </Section>
 
       <Section id="footer">
-        <SectionTitle>Footer Component</SectionTitle>
+        <SectionTitle>Footer</SectionTitle>
         <FooterShowcase />
       </Section>
 
       <Section id="sidebar">
-        <SectionTitle>Sidebar Component</SectionTitle>
+        <SectionTitle>Sidebar</SectionTitle>
         <SidebarShowcase />
       </Section>
     </>
