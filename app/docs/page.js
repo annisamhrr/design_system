@@ -44,9 +44,9 @@ const ThemeBar = styled.div`
 const ThemeButton = styled.button`
   padding: 0.5rem 1.2rem;
   border-radius: 999px;
-  border: 2px solid ${({ active }) => (active ? '#800000' : '#ddd')};
-  background: ${({ active }) => (active ? '#800000' : '#fff')};
-  color: ${({ active }) => (active ? '#fff' : '#333')};
+  border: 2px solid ${({ $active }) => ($active ? '#800000' : '#ddd')};
+  background: ${({ $active }) => ($active ? '#800000' : '#fff')};
+  color: ${({ $active }) => ($active ? '#fff' : '#333')};
   font-weight: 600;
   cursor: pointer;
   transition: all 0.2s ease;
@@ -96,9 +96,9 @@ export default function DocsPage() {
     <ThemeBar>
         {['light', 'dark', 'colorful'].map((t) => (
             <ThemeButton
-            key={t}
-            active={theme === t}
-            onClick={() => setTheme(t)}
+              key={t}
+              $active={theme === t}
+              onClick={() => setTheme(t)}
             >
             {t.toUpperCase()}
             </ThemeButton>

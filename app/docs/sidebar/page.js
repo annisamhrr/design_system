@@ -101,9 +101,8 @@ export default function Sidebar({ title = "Menu", sections = [], variant = "defa
                             
                             // Default: scroll navigation
                             return (
-                                <MenuItem 
+                                <MenuItem
                                     key={itemIndex}
-                                    onClick={() => handleScrollClick(item.label.toLowerCase())}
                                     active={item.active}
                                 >
                                     {item.label}

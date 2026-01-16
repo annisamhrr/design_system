@@ -49,28 +49,28 @@ export default function DocsLayout({ children }) {
             items: [
                 { 
                     label: 'Button', 
-                    href: '/docs',
-                    active: pathname === '/docs' || pathname === '/docs/button'
+                    href: '/docs/button',
+                    // active: pathname === '/docs' || pathname === '/docs/button'
                 },
                 { 
                     label: 'Card', 
                     href: '/docs/card',
-                    active: pathname === '/docs/card'
+                    // active: pathname === '/docs/card'
                 },
                 { 
                     label: 'Header', 
                     href: '/docs/header',
-                    active: pathname === '/docs/header'
+                    // active: pathname === '/docs/header'
                 },
                 { 
                     label: 'Footer', 
                     href: '/docs/footer',
-                    active: pathname === '/docs/footer'
+                    // active: pathname === '/docs/footer'
                 },
                 { 
                     label: 'Sidebar', 
-                    href: '/docs/sidebar',
-                    active: pathname === '/docs/sidebar'
+                    href: '/docs/sidebarshowcase',
+                    // active: pathname === '/docs/sidebar'
                 },
             ],
         },

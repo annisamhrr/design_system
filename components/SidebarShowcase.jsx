@@ -38,7 +38,15 @@ const mockSections = [
 export default function SidebarShowcase() {
   return (
     <ShowcaseContainer>
-      <ComponentPreview title="Default">
+
+      <ComponentPreview
+        title="Variant 1: Default"
+        code={`<Sidebar
+  variant="default"
+  title="SIDEBAR"
+  sections={mockSections}
+/>`}
+      >
         <PreviewWrapper>
           <SidebarFrame>
             <Sidebar
@@ -50,7 +58,14 @@ export default function SidebarShowcase() {
         </PreviewWrapper>
       </ComponentPreview>
 
-      <ComponentPreview title="Collapsible">
+      <ComponentPreview
+        title="Variant 2: Collapsible"
+        code={`<Sidebar
+  variant="collapsible"
+  collapsible
+  sections={mockSections}
+/>`}
+      >
         <PreviewWrapper>
           <SidebarFrame>
             <Sidebar
@@ -62,7 +77,19 @@ export default function SidebarShowcase() {
         </PreviewWrapper>
       </ComponentPreview>
 
-      <ComponentPreview title="Dashboard">
+      <ComponentPreview
+        title="Variant 3: Dashboard"
+        code={`<Sidebar
+  variant="dashboard"
+  title="DASHBOARD"
+  profile={{
+    name: 'User',
+    role: 'Admin',
+    initials: 'U',
+  }}
+  sections={mockSections}
+/>`}
+      >
         <PreviewWrapper>
           <SidebarFrame>
             <Sidebar
@@ -78,6 +105,7 @@ export default function SidebarShowcase() {
           </SidebarFrame>
         </PreviewWrapper>
       </ComponentPreview>
+
     </ShowcaseContainer>
   );
 }
